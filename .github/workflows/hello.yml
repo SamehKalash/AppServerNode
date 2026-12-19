@@ -1,0 +1,26 @@
+#name 
+name : HTTP APP workflow
+
+#events
+on:
+  push:
+    branches:
+      - main
+      - master
+      - "feature/**"
+#jobs
+jobs:
+  SayHello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: SayHello
+        run: echo "Hello World"
+
+  DockerVesion:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 'Check Docker Version'
+        run: |
+          whoami
+          docker --version
+
